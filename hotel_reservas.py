@@ -215,9 +215,9 @@ def cancelar_reserva(num_hab):
 
     estado_despues = "Habitación %d - LIBRE\nSin reserva activa" % num_hab
     print(
-        "ESTADO ANTES DE CANCELAR:\n%s\n\n"
-        "RESERVA CANCELADA\n"
-        "ESTADO DESPUÉS DE CANCELAR:\n%s"
+        "=== ESTADO ANTES DE CANCELAR: ===\n%s\n\n"
+        "=== RESERVA CANCELADA\n ==="
+        "=== ESTADO DESPUÉS DE CANCELAR: ===\n%s"
         % (estado_antes, estado_despues)
     )
     return True
@@ -240,9 +240,9 @@ def calcular_resumen():
             libres += 1
 
     print("\nRESUMEN")
-    print("Reservas activas: %d" % activas)
-    print("Habitaciones libres: %d" % libres)
-    print("Total vigente: $%.2f" % total)
+    print("=== Reservas activas: %d ===" % activas)
+    print("=== Habitaciones libres: %d ===" % libres)
+    print("=== Total vigente: $%.2f ===" % total)
     return activas, libres, total
 
 
@@ -252,14 +252,14 @@ def consultar_disponibilidad():
     Retorna:
         None
     """
-    print("\nDISPONIBILIDAD")
+    print("\n=== DISPONIBILIDAD ===")
     print("-" * 67)
-    print("%-12s %-12s %-22s %s" % ("Habitación", "Estado", "Huésped", "Tarifa/noche"))
+    print("=== %-12s %-12s %-22s %s ===" % ("Habitación", "Estado", "Huésped", "Tarifa/noche"))
     print("-" * 67)
     for numero, datos in HABITACIONES.items():
         nombre = datos["nombre"] if datos["nombre"] else "-"
         print(
-            "%-12d %-12s %-22s $%d"
+            "=== %-12d %-12s %-22s $%d ==="
             % (numero, datos["estado"], nombre[:22], datos["tarifa"])
         )
     print("-" * 67)
@@ -284,12 +284,12 @@ def presentar_resumen_general():
         else:
             libres.append(str(numero))
 
-    print("\nRESUMEN GENERAL")
-    print("\nReservas activas:")
+    print("\n=== RESUMEN GENERAL ===")
+    print("\n=== Reservas activas: ===")
     print("\n".join(activas) if activas else "Ninguna")
-    print("\nHabitaciones libres:")
+    print("\n=== Habitaciones libres: ===")
     print(", ".join(libres) if libres else "Ninguna")
-    print("\nTotal vigente: $%.2f" % total)
+    print("\n=== Total vigente: $%.2f ===" % total)
 
 
 def pedir_numero(mensaje):
