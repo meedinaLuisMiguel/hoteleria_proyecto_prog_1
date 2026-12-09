@@ -1,5 +1,6 @@
 """Sistema de reservas del Gran Hotel para ejecutar desde la terminal."""
 
+#
 HABITACIONES = {}
 
 
@@ -174,7 +175,7 @@ def modificar_huesped(num_hab, nuevo_nombre):
 
 
 def cancelar_reserva(num_hab):
-    """Cancela una reserva activa y deja libre la habitación.
+    """Muestra el estado antes y después de cancelar una reserva activa.
 
     Parámetros:
         num_hab (int): Número de habitación que se desea liberar.
@@ -191,15 +192,34 @@ def cancelar_reserva(num_hab):
         print("Error: la habitación %d no tiene una reserva activa." % num_hab)
         return False
 
-    print(
-        "Reserva cancelada: habitación %d, huésped %s, total $%.2f."
-        % (num_hab, datos["nombre"], datos["total"])
+    estado_antes = (
+        "Habitación %d - OCUPADA\n"
+        "Huésped: %s\n"
+        "Noches: %d\n"
+        "Cargo adicional por noche: $%.2f\n"
+        "Total: $%.2f"
+        % (
+            num_hab,
+            datos["nombre"],
+            datos["noches"],
+            datos["cargo_adicional"],
+            datos["total"],
+        )
     )
+
     datos["estado"] = "LIBRE"
     datos["nombre"] = ""
     datos["noches"] = 0
     datos["cargo_adicional"] = 0.0
     datos["total"] = 0.0
+
+    estado_despues = "Habitación %d - LIBRE\nSin reserva activa" % num_hab
+    print(
+        "ESTADO ANTES DE CANCELAR:\n%s\n\n"
+        "RESERVA CANCELADA\n"
+        "ESTADO DESPUÉS DE CANCELAR:\n%s"
+        % (estado_antes, estado_despues)
+    )
     return True
 
 
